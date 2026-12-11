@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { decide, evaluate, parseRun } from "../src/evaluate.ts";
+const run = parseRun(readFileSync("src/run.json", "utf8"));
+const policy = { threshold: 0.5, unanimous: false };
+const votes = [
+  { label: "A", score: 0.9 },
+  { label: "B", score: 0.8 },
+  { label: "A", score: 0.1 },
+];
+test("strict majority uses only supporting scores and includes threshold", () =>
+  assert.deepEqual(decide(votes, policy), {
+    prediction: "A",
+    confidence: 0.5,
+    reason: null,
+  }));
+test("tie is deferred, even with a confident first voter", () =>
+  assert.equal(decide(votes.slice(0, 2), policy).prediction, null));
+test("unanimity rejects a split", () =>
+  assert.equal(
+    decide(votes, { ...policy, unanimous: true }).reason,
+    "Split vote",
+  ));
+test("empty accepted set has undefined accuracy", () =>
+  assert.equal(evaluate(run, { ...policy, threshold: 1 }).accuracy, null));
+test("stricter policy cannot increase coverage", () => {
+  const r = evaluate(run, policy);
+  assert.ok(
+    evaluate(run, { ...policy, threshold: 0.7 }).coverage <= r.coverage,
+  );
+  assert.equal(
+    r.matrix.flat().reduce((a, b) => a + b),
+    r.accepted,
+  );
+  assert.equal(r.accepted + r.review, 240);
+});
+test("duplicate IDs and out-of-range probabilities fail closed", () => {
+  const sample = run.cases[0];
+  assert.throws(() =>
+    parseRun(JSON.stringify({ ...run, cases: [sample, sample] })),
+  );
+  const copy = structuredClone(run);
+  copy.cases[1].votes[0].score = 2;
+  assert.throws(() => parseRun(JSON.stringify(copy)));
+});
