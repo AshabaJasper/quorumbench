@@ -1,6 +1,6 @@
 # QuorumBench
 
-[![Verify](https://github.com/AshabaJasper/quorumbench/actions/workflows/check.yml/badge.svg)](https://github.com/AshabaJasper/quorumbench/actions/workflows/check.yml) &nbsp; [Design notes](docs/design.md) · [MIT license](LICENSE) · [Ashaba Joshua Jasper](https://ashabajasper.dev)
+[![Verify](https://github.com/AshabaJasper/quorumbench/actions/workflows/check.yml/badge.svg)](https://github.com/AshabaJasper/quorumbench/actions/workflows/check.yml) &nbsp; **[Open live demo](https://quorumbench-ashaba.vercel.app)** · [Design notes](docs/design.md) · [MIT license](LICENSE) · [Ashaba Joshua Jasper](https://ashabajasper.dev)
 
 **What should a support router send to a human?** QuorumBench takes saved model predictions and separates two questions. How often can the system act, and how often is it right when it does?
 
@@ -8,7 +8,7 @@ At the default majority policy and a 0.50 score threshold, the router accepts **
 
 **Try it** &nbsp; Select the two cases where **Pending** was predicted as **Missing**. Expand a case to compare the three votes. Then require unanimity and watch the review queue change.
 
-![Confusion matrix, review policy and individual model scores for six transfer intents](docs/demo.png)
+[![Confusion matrix, review policy and individual model scores for six transfer intents](docs/demo.png)](https://quorumbench-ashaba.vercel.app)
 
 ## Read the result
 
