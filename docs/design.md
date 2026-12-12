@@ -34,6 +34,10 @@ The browser accepts JSON up to 5 MB. Each case needs a unique string ID, text, a
 
 A strict majority means more than half the votes. This example routes to Timing at a score of 0.70. Unanimity sends it to review. A tie has no winner, even if one voter is very confident. A threshold equal to the score is accepted.
 
+## Split hygiene
+
+The training pipeline builds an exclusion set from normalized test **text** only. Unicode NFKC normalization, case folding and word tokenization make trivial punctuation or spacing differences equivalent. This removes a known cross-split repeat while leaving the test distribution fixed. The check does not detect paraphrases. The repository also tests the documented cutoff counts and checks both accuracy and coverage in CI.
+
 ## Metric boundaries
 
 - Coverage divides accepted cases by all cases.

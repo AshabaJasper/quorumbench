@@ -80,9 +80,12 @@ export function decide(votes: Vote[], policy: Policy) {
     ? scores.length === votes.length
     : scores.length > votes.length / 2;
   const confidence = scores.reduce((sum, s) => sum + s, 0) / scores.length;
+  // Bound rounding error from averaging up to seven decimal scores at the cutoff.
+  const tolerance =
+    Number.EPSILON * scores.length * Math.max(policy.threshold, confidence);
   const reason = !agreement
     ? "Split vote"
-    : confidence < policy.threshold
+    : policy.threshold - confidence > tolerance
       ? "Low score"
       : null;
   return {

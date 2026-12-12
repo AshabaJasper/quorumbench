@@ -4,6 +4,8 @@ from pathlib import Path
 from hashlib import sha256
 from urllib.request import urlopen
 from io import StringIO
+import re
+import unicodedata
 import csv
 import json
 
@@ -61,9 +63,22 @@ def models():
     }
 
 
+def fingerprint(text):
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    return " ".join(re.findall(r"\w+", normalized))
+
+
+def disjoint_training(train, test):
+    """Filter by utterance only. Reference labels never influence the split."""
+    reserved = {fingerprint(text) for _, text, _ in test}
+    return [row for row in train if fingerprint(row[1]) not in reserved]
+
+
 def build():
-    train = read("train")
+    source = read("train")
     test = read("test")
+    train = disjoint_training(source, test)
+    print(len(source) - len(train), "overlapping training examples removed")
     cases = [
         {"id": f"B-{i:04}", "text": text, "gold": label, "votes": []}
         for i, text, label in test

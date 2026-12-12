@@ -13,6 +13,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Check accuracy and coverage together
+        run: node --experimental-strip-types cli/check.ts
       - run: npm run build
       - uses: actions/setup-python@v5
         with:

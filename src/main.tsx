@@ -70,6 +70,8 @@ function App() {
             <button
               onClick={() => {
                 setRun(sample);
+                cut(0.5);
+                strict(false);
                 reset();
                 fail("");
               }}
@@ -106,6 +108,11 @@ function App() {
           ["For review", data.review + " / " + run.cases.length],
         ]}
       />
+      <p className="audit" aria-live="polite">
+        <strong>{data.correct} correct</strong> and{" "}
+        <strong>{data.accepted - data.correct} incorrect</strong> across{" "}
+        {data.accepted} routed cases. {data.review} require human review.
+      </p>
       <div className="workspace">
         <section className="scroll">
           <table className="matrix">
@@ -206,6 +213,49 @@ function App() {
           ))}
         </aside>
       </div>
+      <details className="analysis">
+        <summary>
+          Compare thresholds with {unanimous ? "unanimous" : "majority"} voting
+        </summary>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                {["Cutoff", "Routed", "Errors", "Review", "Accuracy"].map(
+                  (h) => (
+                    <th key={h}>{h}</th>
+                  ),
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {[0, 0.5, 0.7, 0.9].map((value) => {
+                const result = evaluate(run, { threshold: value, unanimous });
+                return (
+                  <tr key={value}>
+                    <td>
+                      <button
+                        onClick={() => cut(value)}
+                        aria-pressed={value === threshold}
+                      >
+                        {value.toFixed(2)}
+                      </button>
+                    </td>
+                    <td>{result.accepted}</td>
+                    <td>{result.accepted - result.correct}</td>
+                    <td>{result.review}</td>
+                    <td>{pct(result.accuracy ?? NaN)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="note">
+          Choose a cutoff to apply it. Accuracy excludes deferred questions. The
+          scores are uncalibrated.
+        </p>
+      </details>
       <section>
         <div className="row between wrap">
           <h2>

@@ -44,3 +44,27 @@ test("duplicate IDs and out-of-range probabilities fail closed", () => {
   copy.cases[1].votes[0].score = 2;
   assert.throws(() => parseRun(JSON.stringify(copy)));
 });
+
+test("a decimal mean on the inclusive boundary is accepted", () => {
+  const pair = [
+    { label: "A", score: 0.6 },
+    { label: "A", score: 0.3 },
+  ];
+  assert.equal(decide(pair, { ...policy, threshold: 0.45 }).reason, null);
+  assert.equal(
+    decide(pair, { ...policy, threshold: 0.450001 }).reason,
+    "Low score",
+  );
+});
+
+test("documented operating points preserve their denominators", () => {
+  for (const [threshold, accepted, correct] of [
+    [0, 235, 215],
+    [0.5, 220, 211],
+    [0.7, 179, 177],
+    [0.9, 78, 78],
+  ]) {
+    const metrics = evaluate(run, { ...policy, threshold });
+    assert.deepEqual([metrics.accepted, metrics.correct], [accepted, correct]);
+  }
+});

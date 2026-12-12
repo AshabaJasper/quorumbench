@@ -21,6 +21,19 @@ At the default majority policy and a 0.50 score threshold, the router accepts **
 
 The ensemble leaves 20 questions for a reviewer. Compare these policies using the cost of an error and the cost of review. A low-volume queue may tolerate more referrals. A fully automated system cannot assume that a reviewer will resolve them.
 
+### How much review buys a lower error count?
+
+| Majority cutoff | Routed | Incorrect routes | Human reviews |
+| ---: | ---: | ---: | ---: |
+| 0.00 | 235 | 20 | 5 |
+| 0.50 | 220 | 9 | 20 |
+| 0.70 | 179 | 2 | 61 |
+| 0.90 | 78 | 0 | 162 |
+
+Moving from 0.50 to 0.70 avoids seven wrong routes at the cost of 41 additional reviews. If every review fixes the case, the change pays off when one mistake costs more than about 5.9 reviews. That assumption needs testing with real reviewers. Zero observed errors on 78 cases does not establish zero risk.
+
+**Data quality.** One of the original 874 training questions matched test case B-2299 after normalizing case, whitespace and punctuation. The pipeline removes the training copy before fitting all three models. All 240 test cases remain. The default policy still routes 220 cases and gets 211 right.
+
 ## Check a model release
 
 ```sh
@@ -39,7 +52,7 @@ python pipeline/train.py
 python -m unittest discover -s pipeline
 ```
 
-The [training script](pipeline/train.py) selects 874 training and 240 test examples across six related intents. The [policy engine](src/evaluate.ts) never receives the answer key during voting. The [test suite](tests/evaluate.test.ts) checks ties, abstention, invalid inputs and coverage.
+The [training script](pipeline/train.py) keeps 873 training and 240 test examples across six related intents. The [policy engine](src/evaluate.ts) never receives the answer key during voting. The [test suite](tests/evaluate.test.ts) checks ties, abstention, invalid inputs and coverage.
 
 **Scope.** These are conventional NLP baselines on a deliberately narrow subset. Scores across models are uncalibrated. There is no live LLM call or claim about accuracy on all 77 intents.
 

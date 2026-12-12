@@ -184,3 +184,29 @@ div.model.best i {
     margin-right: 3px;
   }
 }
+
+.audit {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.audit strong {
+  color: var(--ink, #14141a);
+}
+.analysis {
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.analysis summary {
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.analysis .note {
+  margin-top: 10px;
+}
+.analysis [aria-pressed="true"] {
+  color: white;
+  background: var(--accent);
+}
