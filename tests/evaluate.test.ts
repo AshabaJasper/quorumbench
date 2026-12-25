@@ -11,17 +11,22 @@ const votes = [
 ];
 test("strict majority uses only supporting scores and includes threshold", () =>
   assert.deepEqual(decide(votes, policy), {
+    majority: "A",
     prediction: "A",
     confidence: 0.5,
     reason: null,
   }));
 test("tie is deferred, even with a confident first voter", () =>
   assert.equal(decide(votes.slice(0, 2), policy).prediction, null));
-test("unanimity rejects a split", () =>
-  assert.equal(
-    decide(votes, { ...policy, unanimous: true }).reason,
-    "Split vote",
-  ));
+test("a 2-1 vote under unanimity is named for what it is, not as a missing majority", () => {
+  const strict = decide(votes, { ...policy, unanimous: true });
+  assert.equal(strict.reason, "Not all agree");
+  assert.equal(strict.majority, "A");
+  assert.equal(strict.prediction, null);
+  const split = ["A", "B", "C"].map((label) => ({ label, score: 0.9 }));
+  for (const unanimous of [true, false])
+    assert.equal(decide(split, { ...policy, unanimous }).reason, "No majority");
+});
 test("empty accepted set has undefined accuracy", () =>
   assert.equal(evaluate(run, { ...policy, threshold: 1 }).accuracy, null));
 test("stricter policy cannot increase coverage", () => {
@@ -53,7 +58,7 @@ test("a decimal mean on the inclusive boundary is accepted", () => {
   assert.equal(decide(pair, { ...policy, threshold: 0.45 }).reason, null);
   assert.equal(
     decide(pair, { ...policy, threshold: 0.450001 }).reason,
-    "Low score",
+    "Low confidence",
   );
 });
 

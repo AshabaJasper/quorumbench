@@ -17,6 +17,8 @@ export interface Policy {
   unanimous: boolean;
   threshold: number;
 }
+export type Reason = "No majority" | "Not all agree" | "Low confidence";
+export type Status = "Right" | "Wrong" | "Person";
 
 function names(value: unknown, min: number, max: number): value is string[] {
   return (
@@ -28,15 +30,23 @@ function names(value: unknown, min: number, max: number): value is string[] {
   );
 }
 export function parseRun(raw: string): Run {
-  const run = JSON.parse(raw);
+  let run;
+  try {
+    run = JSON.parse(raw);
+  } catch {
+    throw Error("That file is not valid JSON.");
+  }
   if (!names(run?.labels, 2, 12) || !names(run.models, 2, 7))
-    throw Error("Expected 2–12 unique labels and 2–7 unique model names.");
+    throw Error("The file needs 2 to 12 different labels and 2 to 7 different model names.");
+  // The page draws the vote itself under this name.
+  if (run.models.includes("Committee"))
+    throw Error('"Committee" is a reserved name. Rename that model.');
   if (
     !Array.isArray(run.cases) ||
     !run.cases.length ||
     run.cases.length > 10000
   )
-    throw Error("Supply 1–10,000 cases.");
+    throw Error("The file needs between 1 and 10,000 cases.");
   const ids = new Set();
   for (const [i, c] of run.cases.entries()) {
     if (
@@ -58,9 +68,9 @@ export function parseRun(raw: string): Run {
       )
     ) {
       throw Error(
-        "Invalid or duplicate case at row " +
+        "Case " +
           (i + 1) +
-          ". Check labels, IDs, scores and vote count.",
+          " is not valid. Check that its id is unique, its labels are in the list, it has one vote per model and every score is between 0 and 1.",
       );
     }
     ids.add(c.id);
@@ -76,19 +86,23 @@ export function decide(votes: Vote[], policy: Policy) {
   const [winner, scores] = [...groups].sort(
     (a, b) => b[1].length - a[1].length,
   )[0];
-  const agreement = policy.unanimous
-    ? scores.length === votes.length
-    : scores.length > votes.length / 2;
+  const majority = scores.length > votes.length / 2;
+  const agreement =
+    majority && (!policy.unanimous || scores.length === votes.length);
   const confidence = scores.reduce((sum, s) => sum + s, 0) / scores.length;
   // Bound rounding error from averaging up to seven decimal scores at the cutoff.
   const tolerance =
     Number.EPSILON * scores.length * Math.max(policy.threshold, confidence);
-  const reason = !agreement
-    ? "Split vote"
-    : policy.threshold - confidence > tolerance
-      ? "Low score"
-      : null;
+  const reason: Reason | null = !majority
+    ? "No majority"
+    : !agreement
+      ? "Not all agree"
+      : policy.threshold - confidence > tolerance
+        ? "Low confidence"
+        : null;
   return {
+    // What most models said, even when the policy does not accept it.
+    majority: majority ? winner : null,
     prediction: agreement ? winner : null,
     confidence: agreement ? confidence : null,
     reason,
@@ -109,11 +123,11 @@ export function evaluate(run: Run, policy: Policy) {
     return {
       ...c,
       ...d,
-      status: d.reason
-        ? "Review"
+      status: (d.reason
+        ? "Person"
         : d.prediction === c.gold
-          ? "Correct"
-          : "Error",
+          ? "Right"
+          : "Wrong") as Status,
     };
   });
   const baselines = run.models.map((name, i) => ({

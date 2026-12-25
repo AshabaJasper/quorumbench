@@ -111,5 +111,7 @@ def build():
 
 if __name__ == "__main__":
     (ROOT / "src" / "run.json").write_text(
-        json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+        json.dumps(build(), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf8",
+        newline="\n",
     )

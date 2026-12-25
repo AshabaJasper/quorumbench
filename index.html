@@ -3,14 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>QuorumBench · Routing evaluation</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>QuorumBench - does a committee of models beat one careful model?</title>
     <meta
       name="description"
-      content="Evaluate classifier ensembles and LLM routing logs with confidence thresholds, abstention and case-level error analysis. Includes three trained BANKING77 baselines."
+      content="Three small text classifiers vote on 240 real bank questions. At the same workload, the committee does no better than the best single model with a confidence cutoff."
     />
+    <link rel="canonical" href="https://ashabajasper.github.io/AshabaJasper/quorumbench/" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235827dc'/%3E%3Ctext x='16' y='23' fill='white' font-size='22' font-family='Arial' text-anchor='middle' font-weight='bold'%3EQ%3C/text%3E%3C/svg%3E"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312151a'/%3E%3Ccircle cx='10.5' cy='10.5' r='5' fill='%23b49aff'/%3E%3Ccircle cx='21.5' cy='10.5' r='5' fill='%23b49aff'/%3E%3Ccircle cx='16' cy='21.5' r='4.2' fill='none' stroke='%23eceef1' stroke-width='1.8'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="QuorumBench" />
+    <meta property="og:title" content="Does a committee of models beat one careful model?" />
+    <meta
+      property="og:description"
+      content="Tested on 240 real bank questions with three small text classifiers. Here the answer is no."
+    />
+    <meta property="og:url" content="https://ashabajasper.github.io/AshabaJasper/quorumbench/" />
+    <meta
+      property="og:image"
+      content="https://ashabajasper.github.io/AshabaJasper/quorumbench/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Two grids of 240 marks. Committee of three: 9 wrong. One model: 8 wrong."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Does a committee of models beat one careful model?" />
+    <meta
+      name="twitter:description"
+      content="Tested on 240 real bank questions with three small text classifiers. Here the answer is no."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ashabajasper.github.io/AshabaJasper/quorumbench/og.png"
     />
   </head>
   <body>

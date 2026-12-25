@@ -1,0 +1,242 @@
+{
+  "labels": [
+    "Delivery",
+    "Returns",
+    "Payment"
+  ],
+  "models": [
+    "Model A",
+    "Model B",
+    "Model C"
+  ],
+  "cases": [
+    {
+      "id": "demo-01",
+      "text": "Where is my parcel?",
+      "gold": "Delivery",
+      "votes": [
+        {
+          "label": "Delivery",
+          "score": 0.91
+        },
+        {
+          "label": "Delivery",
+          "score": 0.84
+        },
+        {
+          "label": "Delivery",
+          "score": 0.88
+        }
+      ]
+    },
+    {
+      "id": "demo-02",
+      "text": "My package says delivered but it is not here",
+      "gold": "Delivery",
+      "votes": [
+        {
+          "label": "Delivery",
+          "score": 0.72
+        },
+        {
+          "label": "Returns",
+          "score": 0.51
+        },
+        {
+          "label": "Delivery",
+          "score": 0.69
+        }
+      ]
+    },
+    {
+      "id": "demo-03",
+      "text": "Can you leave the box with a neighbour?",
+      "gold": "Delivery",
+      "votes": [
+        {
+          "label": "Delivery",
+          "score": 0.66
+        },
+        {
+          "label": "Delivery",
+          "score": 0.58
+        },
+        {
+          "label": "Delivery",
+          "score": 0.61
+        }
+      ]
+    },
+    {
+      "id": "demo-04",
+      "text": "The courier missed me twice",
+      "gold": "Delivery",
+      "votes": [
+        {
+          "label": "Returns",
+          "score": 0.48
+        },
+        {
+          "label": "Payment",
+          "score": 0.36
+        },
+        {
+          "label": "Delivery",
+          "score": 0.52
+        }
+      ]
+    },
+    {
+      "id": "demo-05",
+      "text": "I want to send these shoes back",
+      "gold": "Returns",
+      "votes": [
+        {
+          "label": "Returns",
+          "score": 0.94
+        },
+        {
+          "label": "Returns",
+          "score": 0.9
+        },
+        {
+          "label": "Returns",
+          "score": 0.86
+        }
+      ]
+    },
+    {
+      "id": "demo-06",
+      "text": "Wrong size, can I swap it?",
+      "gold": "Returns",
+      "votes": [
+        {
+          "label": "Returns",
+          "score": 0.77
+        },
+        {
+          "label": "Returns",
+          "score": 0.63
+        },
+        {
+          "label": "Delivery",
+          "score": 0.44
+        }
+      ]
+    },
+    {
+      "id": "demo-07",
+      "text": "Who pays for the return postage?",
+      "gold": "Returns",
+      "votes": [
+        {
+          "label": "Payment",
+          "score": 0.62
+        },
+        {
+          "label": "Payment",
+          "score": 0.57
+        },
+        {
+          "label": "Returns",
+          "score": 0.55
+        }
+      ]
+    },
+    {
+      "id": "demo-08",
+      "text": "How long do I have to change my mind?",
+      "gold": "Returns",
+      "votes": [
+        {
+          "label": "Returns",
+          "score": 0.54
+        },
+        {
+          "label": "Returns",
+          "score": 0.46
+        },
+        {
+          "label": "Returns",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "id": "demo-09",
+      "text": "My card was charged twice",
+      "gold": "Payment",
+      "votes": [
+        {
+          "label": "Payment",
+          "score": 0.96
+        },
+        {
+          "label": "Payment",
+          "score": 0.93
+        },
+        {
+          "label": "Payment",
+          "score": 0.9
+        }
+      ]
+    },
+    {
+      "id": "demo-10",
+      "text": "Is mobile money accepted?",
+      "gold": "Payment",
+      "votes": [
+        {
+          "label": "Payment",
+          "score": 0.88
+        },
+        {
+          "label": "Payment",
+          "score": 0.79
+        },
+        {
+          "label": "Payment",
+          "score": 0.83
+        }
+      ]
+    },
+    {
+      "id": "demo-11",
+      "text": "When will I get my money back?",
+      "gold": "Payment",
+      "votes": [
+        {
+          "label": "Returns",
+          "score": 0.71
+        },
+        {
+          "label": "Payment",
+          "score": 0.68
+        },
+        {
+          "label": "Returns",
+          "score": 0.59
+        }
+      ]
+    },
+    {
+      "id": "demo-12",
+      "text": "The checkout page keeps failing",
+      "gold": "Payment",
+      "votes": [
+        {
+          "label": "Payment",
+          "score": 0.6
+        },
+        {
+          "label": "Delivery",
+          "score": 0.41
+        },
+        {
+          "label": "Payment",
+          "score": 0.57
+        }
+      ]
+    }
+  ]
+}
